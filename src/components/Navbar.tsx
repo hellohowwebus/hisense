@@ -468,6 +468,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
+            onClick={() => handleNavClick('home', 'contraceptives-pakistan')}
+            className="h-full px-5 text-white/95 hover:bg-[#ec008c] transition cursor-pointer whitespace-nowrap"
+          >
+            Contraceptives
+          </button>
+
+          <button
             onClick={() => handleNavClick('contact')}
             className={`h-full px-5 transition cursor-pointer whitespace-nowrap ${
               currentPage === 'contact' ? 'bg-[#0f5298] text-white font-semibold' : 'text-white/95 hover:bg-[#143d6b]'
@@ -537,6 +544,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             )}
           </div>
+
+          <button
+            onClick={() => handleNavClick('home', 'contraceptives-pakistan')}
+            className="w-full text-left py-2 text-xs font-bold text-[#ec008c] border-b border-slate-100"
+          >
+            Contraceptives Pakistan
+          </button>
 
           <button
             onClick={() => handleNavClick('about')}

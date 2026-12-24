@@ -45,7 +45,7 @@ const ProductB2BCard: React.FC<{
   showDeliveryLine?: boolean;
   accentHex?: string;
 }> = ({ product, onOpenProductPage, showDeliveryLine = true, accentHex = '#0f5298' }) => {
-  const { price, moq, delivery } = getProductPriceMeta(product);
+  const { moq, delivery } = getProductPriceMeta(product);
 
   return (
     <motion.div
@@ -86,7 +86,6 @@ const ProductB2BCard: React.FC<{
         </h3>
 
         <div className="pt-1.5 space-y-1">
-          <div className="text-base sm:text-lg font-extrabold text-slate-950">{price}</div>
           <div className="text-xs text-slate-500">{moq}</div>
           {showDeliveryLine && (
             <div className="text-[11.5px] text-slate-500 flex items-center gap-1.5 pt-0.5 truncate">

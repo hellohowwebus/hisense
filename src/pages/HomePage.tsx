@@ -7,6 +7,8 @@ import {
   BestSellersShelf,
 } from '../components/storefront/DepartmentShelfSection';
 import { CorporateImpactSections } from '../components/storefront/CorporateImpactSections';
+import { ContraceptivesSection } from '../components/storefront/ContraceptivesSection';
+import { ThreeDShowcaseSection } from '../components/storefront/ThreeDShowcaseSection';
 import { FloatingInquiryBar } from '../components/storefront/FloatingInquiryBar';
 
 interface HomePageProps {
@@ -28,6 +30,7 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({
   onOpenRfq,
+  onAddToRfq,
   onOpenProductDetail,
   onOpenProductPage,
   onNavigateAbout,
@@ -54,6 +57,15 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. Top Precision Metrics + Global Medical Network (23 Flags) + 9-Department Grid */}
       <AlibabaTopSections
         onSelectDepartmentBanner={(anchorId) => scrollToElement(anchorId)}
+      />
+
+      {/* 1.25 3D Product Showcase (3 uploaded MP4 videos directly above Contraceptives Pakistan) */}
+      <ThreeDShowcaseSection />
+
+      {/* 1.5 Contraceptives Pakistan Showcase & 18-Product Range */}
+      <ContraceptivesSection
+        onAddToRfq={onAddToRfq}
+        onOpenRfq={onOpenRfq}
       />
 
       {/* 2. All 9 Clinical Department Banners & Product Grids (Gynaecology -> Others) */}

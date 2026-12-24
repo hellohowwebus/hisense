@@ -493,8 +493,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
                 >
                   {displayedProducts.map((product, idx) => {
-                    const { price, originalPrice, discountLabel, moq, delivery } =
-                      getProductPriceMeta(product);
+                    const { moq, delivery } = getProductPriceMeta(product);
                     return (
                       <motion.div
                         key={product.id}
@@ -532,22 +531,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                             {product.name}
                           </h3>
 
-                          <div className="mt-2.5 text-[18px] font-bold text-slate-950 leading-none tabular-nums">
-                            {price}
-                          </div>
-
-                          {(originalPrice || discountLabel) && (
-                            <div className="mt-1 flex items-center gap-1.5 text-[11px] tabular-nums">
-                              {originalPrice && (
-                                <span className="text-slate-400 line-through">{originalPrice}</span>
-                              )}
-                              {discountLabel && (
-                                <span className="text-[#d93025] font-medium">{discountLabel}</span>
-                              )}
-                            </div>
-                          )}
-
-                          <div className="mt-1.5 text-[11px] text-slate-700">{moq}</div>
+                          <div className="mt-2 text-[11px] text-slate-700">{moq}</div>
 
                           <div className="mt-1.5 flex items-center gap-1 text-[11px] text-slate-800">
                             <CheckCircle2 className="w-3.5 h-3.5 text-slate-700 shrink-0" />
@@ -576,8 +560,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   className="space-y-3"
                 >
                   {displayedProducts.map((product) => {
-                    const { price, originalPrice, discountLabel, moq, delivery } =
-                      getProductPriceMeta(product);
+                    const { moq, delivery } = getProductPriceMeta(product);
                     return (
                       <div
                         key={product.id}
@@ -622,20 +605,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           </div>
                         </div>
 
-                        <div className="w-full sm:w-36 shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
-                          <div className="sm:text-right">
-                            <div className="text-lg font-bold text-slate-950 tabular-nums">{price}</div>
-                            {(originalPrice || discountLabel) && (
-                              <div className="flex items-center sm:justify-end gap-1.5 text-[11px] tabular-nums">
-                                {originalPrice && (
-                                  <span className="text-slate-400 line-through">{originalPrice}</span>
-                                )}
-                                {discountLabel && (
-                                  <span className="text-[#d93025] font-medium">{discountLabel}</span>
-                                )}
-                              </div>
-                            )}
-                          </div>
+                        <div className="w-full sm:w-36 shrink-0 flex sm:flex-col items-center sm:items-end justify-center gap-2">
                           <button
                             onClick={(e) => handleChatNow(product, e)}
                             className="px-6 py-2 rounded-full border border-slate-800 text-slate-900 hover:bg-slate-900 hover:text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"
